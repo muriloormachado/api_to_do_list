@@ -6,21 +6,22 @@ const getRequestBody = (req) => {
     return new Promise((resolve, reject) => {
         let body = '';
 
-        req. on ('data', chunk => {
-            body += chunk.tostring();
+        req.on('data', chunk => {
+            body += chunk.toString(); 
         });
 
-        req.on ('end', () => {
-            resolve(JSON.parse(body)) ;
+        req.on('end', () => {
+            resolve(JSON.parse(body));
         });
-    }); 
+    });
 };
 
 // Criar tarefa
 const createTask = async (req, res) => {
     const body = await getRequestBody(req);
 
-    const task = taskService.addTask(body.title);
+    // adicionei o completed
+    const task = taskService.addTask(body.title, body.completed);
 
     res.statusCode = 201;
     res.end(JSON.stringify(task));
@@ -29,14 +30,17 @@ const createTask = async (req, res) => {
 // Listar tarefas
 const listTasks = (req, res) => {
     const tasks = taskService.getTasks();
+
     res.statusCode = 200;
-    res.end(JSON. stringify(tasks));
+    res.end(JSON.stringify(tasks)); // 
 };
 
 // Atualizar tarefa
 const updateTask = async (req, res, id) => {
     const body = await getRequestBody(req);
-    const task = taskService.updateTask(id, body.title);
+
+    // atualizar o valor do completed
+    const task = taskService.updateTask(id, body.title, body.completed);
 
     if (!task) {
         res.statusCode = 404;
@@ -60,7 +64,7 @@ const deleteTask = (req, res, id) => {
 
 module.exports = {
     createTask,
-    ListTasks,
+    listTasks, 
     updateTask,
     deleteTask
 };

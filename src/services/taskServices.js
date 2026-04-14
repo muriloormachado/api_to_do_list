@@ -1,12 +1,12 @@
-//esse é o serviço
-const { createTask } = require('…./models/taskModel');
+const { createTask } = require('../models/taskModel');
 
 let tasks = [];
 let idCounter = 1;
+
 // Criar
-const addTask = (title) => {
-    const task = createTask(idCounter++, title);
-    tasks-push(task);
+const addTask = (title, completed) => {
+    const task = createTask(idCounter++, title, completed);
+    tasks.push(task);
     return task;
 };
 
@@ -14,26 +14,33 @@ const addTask = (title) => {
 const getTasks = () => tasks;
 
 // Atualizar
-const updateTask = (id, title) => {
+const updateTask = (id, title, completed) => {
     const task = tasks.find(t => t.id == id);
     if (!task) return null;
 
-    task.title = title;
+    // ✅ só atualiza se vier valor
+    if (title !== undefined) {
+        task.title = title;
+    }
+
+    if (completed !== undefined) {
+        task.completed = completed;
+    }
+
     return task;
 };
-
 
 // Deletar
 const deleteTask = (id) => {
     const index = tasks.findIndex(t => t.id == id);
     if (index === -1) return false;
 
-    tasks. splice(index, 1);
+    tasks.splice(index, 1);
     return true;
 };
 
 module.exports = {
-    addtask,
+    addTask,
     getTasks,
     updateTask,
     deleteTask

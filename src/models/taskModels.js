@@ -1,10 +1,10 @@
 //esse é o arquivo modelos
 
-const createTask = (id, title) => {
+const createTask = (id, title, completed) => {
     return {
         id,
         title,
-        completed: false
+        completed: completed ?? false
 
     };
 };
