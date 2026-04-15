@@ -1,33 +1,43 @@
-//esse é o arquivo rotas
+// esse é o arquivo de rotas (define o que fazer para cada URL)
+
+// importa o controller (onde a lógica está)
 const taskController = require('../controllers/taskController');
 
+// exporta uma função que recebe requisição (req) e resposta (res)
 module.exports = (req, res) => {
-    const url = req.url;
-    const method = req.method;
 
-    // GET /tasks
+    const url = req.url; // pega a URL da requisiçao
+    const method = req.method; // pega o método HTTP
+
+    // GET /tasks = listar todas as tarefas
     if (url === '/tasks' && method === 'GET') {
-        return taskController.listTasks(req, res);
+        return taskController.listTasks(req, res); // chama o controller
     }
 
-    // POST /tasks
+    // POST /tasks = criar uma nova tarefa
     if (url === '/tasks' && method === 'POST') {
-        return taskController.createTask(req, res);
+        return taskController.createTask(req, res); // chama o controller
     }
 
-    // PUT /tasks/:id
+    // PUT /tasks/:id = atualizar uma tarefa específica
     if (url.startsWith('/tasks/') && method === 'PUT') {
+
+        // pega o id da URL
         const id = url.split('/')[2];
-        return taskController.updateTask(req, res, id);
+
+        return taskController.updateTask(req, res, id); // chama o controller
     }
 
-    // DELETE /tasks/:id
+    // DELETE /tasks/:id = deletar uma tarefa específica
     if (url.startsWith('/tasks/') && method === 'DELETE') {
+
+        // pega o id da URL
         const id = url.split('/')[2];
-        return taskController.deleteTask(req, res, id);
+
+        return taskController.deleteTask(req, res, id); // chama o controller
     }
 
-    // Rota não encontrada
+    // se nenhuma rota bater = erro 404
     res.statusCode = 404;
-    res.end(JSON.stringify({ message: 'Rota não encontrada' }));
+    res.end(JSON.stringify({ message: 'Rota não encontrada' })); // em JSON
 };
